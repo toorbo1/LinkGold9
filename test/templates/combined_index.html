@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkGold - Платформа для заработка</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #121212;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0a0;
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+            --card-bg: #1a1a1a;
+            --border: #2a2a2a;
+            --shadow: rgba(0, 0, 0, 0.6);
+            --gold: #ffd700;
+            --gold-gradient: linear-gradient(135deg, #ffd700, #ffb700);
+            --nav-bg: rgba(26, 26, 26, 0.95);
+            --nav-border: rgba(255, 255, 255, 0.1);
+            --profile-bg: linear-gradient(135deg, #4f46e5, #7c3aed);
+            --success: #10b981;
+        }
+
+        body {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            padding: 20px;
+            padding-bottom: 120px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            position: relative;
+            flex-direction: column;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 5px;
+        }
+
+        .logo-text {
+            font-size: 28px;
+            font-weight: 800;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .logo-slogan {
+            font-size: 12px;
+            color: #ffd700;
+            text-align: center;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .theme-switcher {
+            position: absolute;
+            right: 0;
+            top: 0;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px var(--shadow);
+        }
+
+        .theme-switcher:hover {
+            transform: rotate(15deg) scale(1.1);
+            box-shadow: 0 4px 15px var(--shadow);
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 16px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 12px var(--shadow);
+        }
+
+        .post-card {
+            text-align: center;
+        }
+
+        .post-card h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+        }
+
+        .post-card p {
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 14px 24px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            width: 100%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-primary {
+            background: var(--gold-gradient);
+            color: #000;
+            font-weight: 700;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #ffcc00, #ffaa00);
+        }
+
+        /* Блоки баланса и информации */
+        .info-section {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .balance-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .balance-card {
+            text-align: center;
+            padding: 20px;
+            height: 120px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .balance-label {
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .balance-amount {
+            font-size: 32px;
+            font-weight: 800;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .support-card {
+            text-align: center;
+            padding: 20px;
+            height: 140px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: -20px;
+        }
+
+        .support-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .support-icon {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .support-text {
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .exchange-card {
+            flex: 1;
+            text-align: center;
+            padding: 20px;
+            height: 256px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .exchange-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .exchange-icon {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .exchange-text {
+            font-weight: 600;
+            font-size: 16px;
+            line-height: 1.4;
+        }
+
+        /* Видео контейнер */
+        .video-container {
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 12px var(--shadow);
+            position: relative;
+            height: 220px;
+            background: #000;
+        }
+
+        .video-container video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Стили для вкладок */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Стили для профиля */
+        .profile-card {
+            background: var(--profile-bg);
+            border-radius: 24px;
+            padding: 28px;
+            margin-bottom: 22px;
+            text-align: center;
+            border: 1px solid var(--border);
+            box-shadow: 0 6px 25px var(--shadow);
+            position: relative;
+            color: white;
+        }
+
+        .avatar-container {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 18px;
+        }
+
+        .avatar {
+            width: 86px;
+            height: 86px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 34px;
+            color: white;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .avatar-glow {
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            background: transparent;
+            border-radius: 50%;
+            box-shadow: 0 0 25px 10px rgba(255, 255, 255, 0.2);
+            z-index: 0;
+        }
+
+        .online-dot {
+            position: absolute;
+            bottom: 4px;
+            right: 4px;
+            width: 18px;
+            height: 18px;
+            background: #10b981;
+            border: 2px solid var(--card-bg);
+            border-radius: 50%;
+            z-index: 2;
+        }
+
+        .profile-info {
+            margin-bottom: 20px;
+        }
+
+        .profile-info h2 {
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .username {
+            opacity: 0.9;
+            margin-bottom: 22px;
+            font-size: 15px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin: 22px 0;
+        }
+
+        .stat-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 18px;
+            border-radius: 16px;
+            text-align: center;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .stat-value {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+
+        .profile-section {
+            margin-bottom: 20px;
+        }
+
+        .profile-section-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .action-button {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .action-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px var(--shadow);
+        }
+
+        .action-button-content {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .action-button-icon {
+            font-size: 20px;
+            width: 24px;
+            text-align: center;
+        }
+
+        .action-button-text {
+            font-weight: 500;
+        }
+
+        .action-button-arrow {
+            color: var(--text-secondary);
+        }
+
+        .min-amount {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 5px;
+            text-align: center;
+        }
+
+        .divider {
+            height: 1px;
+            background: var(--border);
+            margin: 20px 0;
+        }
+
+        /* Популярные задания */
+        .tasks-section {
+            margin-top: 20px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tasks-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .task-card {
+            background: var(--card-bg);
+            border-radius: 14px;
+            padding: 16px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 10px var(--shadow);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .task-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px var(--shadow);
+        }
+
+        .task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+
+        .task-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-primary);
+            flex: 1;
+            line-height: 1.3;
+        }
+
+        .task-reward {
+            font-size: 16px;
+            font-weight: 700;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            white-space: nowrap;
+        }
+
+        .task-desc {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .task-meta {
+            display: flex;
+            gap: 10px;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .task-completions {
+            font-size: 11px;
+            color: var(--accent);
+            background: rgba(59, 130, 246, 0.1);
+            padding: 3px 8px;
+            border-radius: 8px;
+            margin-top: 8px;
+            display: inline-block;
+        }
+
+        /* Нижняя навигация */
+        .bottom-nav {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            background: var(--nav-bg);
+            border-radius: 16px;
+            padding: 14px;
+            display: flex;
+            justify-content: space-around;
+            box-shadow: 0 -4px 20px var(--shadow);
+            border: 1px solid var(--nav-border);
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .nav-item {
+            text-align: center;
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 12px;
+            flex: 1;
+            transition: all 0.3s ease;
+            opacity: 0.7;
+        }
+
+        .nav-item.active {
+            background: var(--accent);
+            opacity: 1;
+            box-shadow: 0 0 12px rgba(59, 130, 246, 0.2);
+        }
+
+        .nav-item.active .nav-icon,
+        .nav-item.active .nav-label {
+            color: white;
+        }
+
+        .nav-icon {
+            font-size: 20px;
+            margin-bottom: 4px;
+            color: var(--text-secondary);
+        }
+
+        .nav-label {
+            font-size: 11px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .nav-item:hover {
+            opacity: 1;
+        }
+
+        /* Модальное окно */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal.show {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 24px;
+            max-width: 400px;
+            width: 100%;
+            border: 1px solid var(--border);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
+        }
+
+        .modal.show .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-header {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .modal-header h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-secondary);
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: var(--bg-secondary);
+        }
+
+        .modal-body {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .modal-body p {
+            margin-bottom: 15px;
+        }
+
+        .modal-body ol {
+            padding-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        .modal-body li {
+            margin-bottom: 8px;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 16px;
+                padding-bottom: 100px;
+            }
+            
+            .bottom-nav {
+                left: 16px;
+                right: 16px;
+                bottom: 16px;
+            }
+            
+            .info-section {
+                flex-direction: column;
+            }
+            
+            .exchange-card {
+                height: auto;
+                min-height: 120px;
+            }
+            
+            .support-card {
+                margin-top: 0;
+                height: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Шапка -->
+        <header class="header">
+            <div class="logo-container">
+                <div class="logo-text">LinkGold</div>
+            </div>
+            <div class="logo-slogan">LinkGold: Ценность каждой связи</div>
+            
+            <div class="theme-switcher" onclick="toggleTheme()">
+                <span id="theme-icon">☀️</span>
+            </div>
+        </header>
+
+        <!-- Основной контент -->
+        <main class="main-content">
+            <!-- Вкладка Задания -->
+            <div id="tasks-tab" class="tab-content active">
+                <!-- 1. ВЕРХ: Видео блок -->
+                <div class="video-container">
+                    <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: #000; color: white; font-size: 14px; text-align: center; padding: 20px;">
+                        Ваше видео будет здесь<br>
+                        (Замените этот блок тегом video)
+                    </div>
+                </div>
+
+                <!-- 2. СЕРЕДИНА: Блоки баланса, поддержки и информации -->
+                <div class="info-section">
+                    <div class="balance-container">
+                        <div class="card balance-card">
+                            <div class="balance-label">Ваш баланс</div>
+                            <div class="balance-amount">150 ₽</div>
+                        </div>
+                        
+                        <div class="card support-card" onclick="openSupport()">
+                            <div class="support-icon">📒</div>
+                            <div class="support-text">Поддержка</div>
+                        </div>
+                    </div>
+                    
+                    <div class="card exchange-card" onclick="openExchangeInfo()">
+                        <div class="exchange-icon">💼</div>
+                        <div class="exchange-text">Как работает наша биржа и вывод средств</div>
+                    </div>
+                </div>
+
+                <!-- 3. НИЗ: Карточка размещения поста -->
+                <div class="card post-card">
+                    <h3>📢 Размещение своего поста</h3>
+                    <p>Разместите ваше рекламное объявление в нашем канале и получите максимальный охват целевой аудитории</p>
+                    <button class="btn btn-primary" onclick="openPostModal()">Разместить пост</button>
+                </div>
+
+                <!-- Популярные задания -->
+                <div class="tasks-section">
+                    <div class="section-title">
+                        <span>🔥</span>
+                        Популярные задания
+                    </div>
+
+                    <div class="tasks-grid">
+                        <div class="task-card" onclick="openTaskModal(1)">
+                            <div class="task-header">
+                                <div class="task-title">Подписка на Telegram канал</div>
+                                <div class="task-reward">+50 ₽</div>
+                            </div>
+                            <div class="task-desc">Подпишитесь на наш Telegram канал и оставайтесь в курсе новостей</div>
+                            <div class="task-meta">
+                                <span>⏱️ 2-3 минуты</span>
+                                <span>🎯 Очень легкая</span>
+                            </div>
+                            <div class="task-completions">Выполнили: 1,245 человек</div>
+                        </div>
+
+                        <div class="task-card" onclick="openTaskModal(2)">
+                            <div class="task-header">
+                                <div class="task-title">Регистрация в приложении</div>
+                                <div class="task-reward">+100 ₽</div>
+                            </div>
+                            <div class="task-desc">Зарегистрируйтесь в нашем приложении по ссылке ниже</div>
+                            <div class="task-meta">
+                                <span>⏱️ 5-7 минут</span>
+                                <span>🎯 Легкая</span>
+                            </div>
+                            <div class="task-completions">Выполнили: 856 человек</div>
+                        </div>
+
+                        <div class="task-card" onclick="openTaskModal(3)">
+                            <div class="task-header">
+                                <div class="task-title">Установите мобильное приложение</div>
+                                <div class="task-reward">+150 ₽</div>
+                            </div>
+                            <div class="task-desc">Скачайте и установите наше мобильное приложение</div>
+                            <div class="task-meta">
+                                <span>⏱️ 3-5 минут</span>
+                                <span>🎯 Легкая</span>
+                            </div>
+                            <div class="task-completions">Выполнили: 642 человек</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Вкладка Профиль -->
+            <div id="profile-tab" class="tab-content">
+                <!-- Карточка профиля -->
+                <div class="profile-card">
+                    <div class="avatar-container">
+                        <div class="avatar-glow"></div>
+                        <div class="avatar" id="user-avatar">👤</div>
+                        <div class="online-dot"></div>
+                    </div>
+                    
+                    <div class="profile-info">
+                        <h2 id="user-name">Загрузка...</h2>
+                        <p class="username" id="user-username">@username</p>
+                        <div class="stats-badge">⭐ Начинающий специалист</div>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-value" id="completed-tasks">0</div>
+                            <div class="stat-label">Выполнено</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="available-tasks">12</div>
+                            <div class="stat-label">Доступно</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="success-rate">0%</div>
+                            <div class="stat-label">Успех</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Баланс -->
+                <div class="card balance-card">
+                    <div class="balance-label">Ваш баланс</div>
+                    <div class="balance-amount" id="user-balance">0 ₽</div>
+                    <button class="btn btn-primary" onclick="withdrawMoney()">💸 Вывести деньги</button>
+                    <p class="min-amount">Минимальная сумма для вывода: 100 ₽</p>
+                </div>
+
+                <!-- Действия профиля -->
+                <div class="profile-section">
+                    <div class="profile-section-title">📊 Действия</div>
+                    
+                    <div class="action-button" onclick="showNotification('Переход к выполненным заданиям')">
+                        <div class="action-button-content">
+                            <div class="action-button-icon">✅</div>
+                            <div class="action-button-text">Выполненные задания</div>
+                        </div>
+                        <div class="action-button-arrow">›</div>
+                    </div>
+                    
+                    <div class="action-button" onclick="showNotification('Переход в поддержку')">
+                        <div class="action-button-content">
+                            <div class="action-button-icon">🛟</div>
+                            <div class="action-button-text">Поддержка</div>
+                        </div>
+                        <div class="action-button-arrow">›</div>
+                    </div>
+                </div>
+
+                <div class="divider"></div>
+
+                <!-- Системы -->
+                <div class="profile-section">
+                    <div class="profile-section-title">🚀 Системы</div>
+                    
+                    <div class="action-button" onclick="showNotification('Переход к реферальной системе')">
+                        <div class="action-button-content">
+                            <div class="action-button-icon">👥</div>
+                            <div class="action-button-text">Реферальная система</div>
+                        </div>
+                        <div class="action-button-arrow">›</div>
+                    </div>
+                    
+                    <div class="action-button" onclick="showNotification('Переход к специальным предложениям')">
+                        <div class="action-button-content">
+                            <div class="action-button-icon">🎁</div>
+                            <div class="action-button-text">Специальные предложения</div>
+                        </div>
+                        <div class="action-button-arrow">›</div>
+                    </div>
+                    
+                    <div class="action-button" onclick="showNotification('Поделиться приложением')">
+                        <div class="action-button-content">
+                            <div class="action-button-icon">📤</div>
+                            <div class="action-button-text">Поделиться</div>
+                        </div>
+                        <div class="action-button-arrow">›</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Нижняя навигация -->
+        <nav class="bottom-nav">
+            <div class="nav-item active" data-tab="tasks-tab" onclick="showTab('tasks-tab')">
+                <div class="nav-icon">📋</div>
+                <div class="nav-label">Задания</div>
+            </div>
+            <div class="nav-item" data-tab="profile-tab" onclick="showTab('profile-tab')">
+                <div class="nav-icon">👤</div>
+                <div class="nav-label">Профиль</div>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Модальное окно информации о бирже -->
+    <div id="exchange-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>💼 Как работает наша биржа</h3>
+                <span class="modal-close" onclick="closeModal('exchange-modal')">×</span>
+            </div>
+            <div class="modal-body">
+                <p>Наша платформа соединяет рекламодателей с исполнителями. Вот как это работает:</p>
+                <ol>
+                    <li>Рекламодатели размещают задания с оплатой</li>
+                    <li>Исполнители выбирают подходящие задания</li>
+                    <li>После выполнения задания исполнитель получает оплату</li>
+                    <li>Вывод средств доступен от 100 рублей</li>
+                    <li>Вывод осуществляется в течение 24 часов на различные платежные системы</li>
+                </ol>
+                <p>Мы гарантируем безопасность всех сделок и своевременные выплаты.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Конфигурация
+        const ADMIN_ID = '8036875641';
+        const API_URL = window.location.origin;
+
+        // Глобальные переменные
+        let tasks = [];
+        let userData = {
+            balance: 150,
+            completedTasks: 12,
+            completedTasksIds: [1, 3, 5],
+            pendingVerification: []
+        };
+
+        let currentTask = null;
+
+        // Инициализация при загрузке
+        document.addEventListener('DOMContentLoaded', function() {
+            initTelegramWebApp();
+            loadUserProfile();
+            initTheme();
+            checkAdminRights();
+            loadTasksFromServer();
+            setupEventListeners();
+        });
+
+        // Инициализация Telegram WebApp
+        function initTelegramWebApp() {
+            try {
+                if (typeof Telegram !== 'undefined') {
+                    Telegram.WebApp.ready();
+                    Telegram.WebApp.expand();
+                    Telegram.WebApp.enableClosingConfirmation();
+                }
+            } catch (error) {
+                console.log('Telegram WebApp не доступен');
+            }
+        }
+
+        // Загрузка профиля пользователя
+        function loadUserProfile() {
+            try {
+                if (typeof Telegram !== 'undefined') {
+                    const user = Telegram.WebApp.initDataUnsafe.user;
+                    if (user) {
+                        document.getElementById('user-name').textContent = 
+                            user.first_name + (user.last_name ? ' ' + user.last_name : '');
+                        
+                        document.getElementById('user-username').textContent = 
+                            user.username ? '@' + user.username : 'Без username';
+                        
+                        const firstName = user.first_name || '';
+                        const lastName = user.last_name || '';
+                        const avatarText = (firstName.charAt(0) + (lastName ? lastName.charAt(0) : '')).toUpperCase();
+                        document.getElementById('user-avatar').textContent = avatarText;
+                    }
+                }
+            } catch (error) {
+                console.log('Не удалось загрузить данные пользователя');
+            }
+            
+            updateUserData();
+        }
+
+        // Загрузка заданий с сервера
+        async function loadTasksFromServer() {
+            try {
+                showLoading(true);
+                tasks = [
+                    {
+                        id: 1,
+                        title: "Подписка на Telegram канал",
+                        description: "Подпишитесь на наш Telegram канал и оставайтесь в курсе новостей",
+                        reward: 50,
+                        time: "2-3 минуты",
+                        difficulty: "Очень легкая",
+                        completions: 1245,
+                        category: "social",
+                        url: "https://t.me/linkgold_channel"
+                    },
+                    {
+                        id: 2,
+                        title: "Регистрация в приложении",
+                        description: "Зарегистрируйтесь в нашем приложении по ссылке ниже",
+                        reward: 100,
+                        time: "5-7 минут",
+                        difficulty: "Легкая",
+                        completions: 856,
+                        category: "registration",
+                        url: "https://app.linkgold.ru/signup"
+                    },
+                    {
+                        id: 3,
+                        title: "Установите мобильное приложение",
+                        description: "Скачайте и установите наше мобильное приложение",
+                        reward: 150,
+                        time: "3-5 минут",
+                        difficulty: "Легкая",
+                        completions: 642,
+                        category: "app",
+                        url: "https://play.google.com/store/apps/details?id=com.linkgold.app"
+                    }
+                ];
+            } catch (error) {
+                console.error('Ошибка:', error);
+                showNotification('Ошибка соединения с сервером', true);
+            } finally {
+                showLoading(false);
+            }
+        }
+
+        function showLoading(show) {}
+
+        function checkAdminRights() {
+            try {
+                if (typeof Telegram !== 'undefined') {
+                    const user = Telegram.WebApp.initDataUnsafe.user;
+                    if (user && user.id.toString() === ADMIN_ID) {
+                        return true;
+                    }
+                }
+                return false;
+            } catch (error) {
+                return false;
+            }
+        }
+
+        function openTaskModal(taskId) {
+            const task = tasks.find(t => t.id === taskId);
+            if (!task) return;
+            
+            currentTask = task;
+            alert(`Открытие задания: ${task.title}`);
+        }
+
+        function initTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-theme');
+                document.getElementById('theme-icon').textContent = '☀️';
+            }
+        }
+
+        function toggleTheme() {
+            const body = document.body;
+            const themeIcon = document.getElementById('theme-icon');
+            
+            if (body.classList.contains('dark-theme')) {
+                body.classList.remove('dark-theme');
+                themeIcon.textContent = '🌙';
+                localStorage.setItem('theme', 'light');
+            } else {
+                body.classList.add('dark-theme');
+                themeIcon.textContent = '☀️';
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            
+            document.getElementById(tabId).classList.add('active');
+            document.querySelector(`.nav-item[data-tab="${tabId}"]`).classList.add('active');
+        }
+
+        function withdrawMoney() {
+            if (userData.balance < 100) {
+                showNotification('Минимальная сумма для вывода: 100 ₽', true);
+                return;
+            }
+            
+            showNotification(`Запрос на вывод ${userData.balance} ₽ отправлен! Ожидайте обработки.`);
+            userData.balance = 0;
+            updateUserData();
+        }
+
+        function updateUserData() {
+            document.getElementById('user-balance').textContent = userData.balance + ' ₽';
+            document.getElementById('completed-tasks').textContent = userData.completedTasks;
+            
+            const successRate = userData.completedTasks > 0 ? 
+                Math.round((userData.completedTasks / (userData.completedTasks + 12)) * 100) : 0;
+            document.getElementById('success-rate').textContent = successRate + '%';
+        }
+
+        function openSupport() {
+            alert('Переход в поддержку');
+        }
+
+        function openExchangeInfo() {
+            document.getElementById('exchange-modal').classList.add('show');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('show');
+        }
+
+        function openPostModal() {
+            alert('Открытие модального окна размещения поста');
+        }
+
+        function showNotification(message, isError = false) {
+            try {
+                if (typeof Telegram !== 'undefined') {
+                    Telegram.WebApp.showAlert(message);
+                } else {
+                    alert(message);
+                }
+            } catch (error) {
+                alert(message);
+            }
+        }
+
+        function setupEventListeners() {
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('modal')) {
+                    const modals = document.querySelectorAll('.modal');
+                    modals.forEach(modal => {
+                        if (e.target === modal) {
+                            modal.classList.remove('show');
+                        }
+                    });
+                }
+            });
+            
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    const modals = document.querySelectorAll('.modal');
+                    modals.forEach(modal => {
+                        modal.classList.remove('show');
+                    });
+                }
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,2211 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkGold - Платформа для заработка</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        :root {
+            --bg-primary: #f5f5f7;
+            --bg-secondary: #ffffff;
+            --text-primary: #1d1d1f;
+            --text-secondary: #86868b;
+            --accent: #007aff;
+            --accent-hover: #0056cc;
+            --card-bg: #ffffff;
+            --border: #e5e5e7;
+            --shadow: rgba(0, 0, 0, 0.1);
+            --gold: #ffd700;
+            --gold-gradient: linear-gradient(135deg, #ffd700, #ffb700);
+            --nav-bg: rgba(255, 255, 255, 0.95);
+            --nav-border: rgba(0, 0, 0, 0.1);
+            --profile-bg: linear-gradient(135deg, #4f46e5, #7c3aed);
+            --success: #34c759;
+            --error: #ff3b30;
+        }
+
+        body.dark-theme {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #121212;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0a0;
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+            --card-bg: #1a1a1a;
+            --border: #2a2a2a;
+            --shadow: rgba(255, 255, 255, 0.05);
+            --nav-bg: rgba(26, 26, 26, 0.95);
+            --nav-border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            padding: 20px;
+            padding-bottom: 120px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            position: relative;
+            flex-direction: column;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 5px;
+        }
+
+        .logo-text {
+            font-size: 28px;
+            font-weight: 800;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .logo-slogan {
+            font-size: 12px;
+            color: #ffd700;
+            text-align: center;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .theme-switcher {
+            position: absolute;
+            right: 0;
+            top: 0;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px var(--shadow);
+        }
+
+        .theme-switcher:hover {
+            transform: rotate(15deg) scale(1.1);
+            box-shadow: 0 4px 15px var(--shadow);
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 16px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 12px var(--shadow);
+        }
+
+        .post-card {
+            text-align: center;
+        }
+
+        .post-card h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+        }
+
+        .post-card p {
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 14px 24px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-primary {
+            background: var(--gold-gradient);
+            color: #000;
+            font-weight: 700;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #ffcc00, #ffaa00);
+        }
+
+        .btn-secondary {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--border);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #2aa44f;
+        }
+
+        .btn-danger {
+            background: var(--error);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #d70015;
+        }
+
+        .btn-full {
+            width: 100%;
+        }
+
+        /* Исправленная структура блоков */
+        .info-section {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .balance-main-card {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .balance-card {
+            text-align: center;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 140px;
+        }
+
+        .balance-label {
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .balance-amount {
+            font-size: 36px;
+            font-weight: 800;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            word-break: break-word;
+            overflow-wrap: break-word;
+            line-height: 1.2;
+        }
+
+        .support-card {
+            text-align: center;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-height: 140px;
+        }
+
+        .support-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .support-icon {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .support-text {
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .exchange-card {
+            text-align: center;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-height: 140px;
+        }
+
+        .exchange-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .exchange-icon {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .exchange-text {
+            font-weight: 600;
+            font-size: 16px;
+            line-height: 1.4;
+        }
+
+        .video-container {
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 12px var(--shadow);
+            position: relative;
+            height: 220px;
+            background: #000;
+        }
+
+        .video-container video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .profile-card {
+            background: var(--profile-bg);
+            border-radius: 24px;
+            padding: 28px;
+            margin-bottom: 22px;
+            text-align: center;
+            border: 1px solid var(--border);
+            box-shadow: 0 6px 25px var(--shadow);
+            position: relative;
+            color: white;
+        }
+
+        .avatar-container {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 18px;
+        }
+
+        .avatar {
+            width: 86px;
+            height: 86px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 34px;
+            color: white;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .avatar-glow {
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            background: transparent;
+            border-radius: 50%;
+            box-shadow: 0 0 25px 10px rgba(255, 255, 255, 0.2);
+            z-index: 0;
+        }
+
+        .online-dot {
+            position: absolute;
+            bottom: 4px;
+            right: 4px;
+            width: 18px;
+            height: 18px;
+            background: #10b981;
+            border: 2px solid var(--card-bg);
+            border-radius: 50%;
+            z-index: 2;
+        }
+
+        .profile-info {
+            margin-bottom: 20px;
+        }
+
+        .profile-info h2 {
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .username {
+            opacity: 0.9;
+            margin-bottom: 22px;
+            font-size: 15px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+            margin: 22px 0;
+            box-shadow: 0 4px 12px var(--shadow);
+        }
+
+        .stat-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 18px;
+            border-radius: 16px;
+            text-align: center;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 12px var(--shadow);
+        }
+
+        .stat-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .stat-value {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+
+        .profile-section {
+            margin-bottom: 20px;
+        }
+
+        .profile-section-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .action-button {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px var(--shadow);
+        }
+
+        .action-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px var(--shadow);
+        }
+
+        .action-button-content {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .action-button-icon {
+            font-size: 20px;
+            width: 24px;
+            text-align: center;
+        }
+
+        .action-button-text {
+            font-weight: 500;
+        }
+
+        .action-button-arrow {
+            color: var(--text-secondary);
+        }
+
+        .min-amount {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 5px;
+            text-align: center;
+        }
+
+        .divider {
+            height: 1px;
+            background: var(--border);
+            margin: 20px 0;
+        }
+
+        .tasks-section {
+            margin-top: 20px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tasks-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .task-card {
+            background: var(--card-bg);
+            border-radius: 14px;
+            padding: 16px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 12px var(--shadow);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .task-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px var(--shadow);
+        }
+
+        .task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+
+        .task-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-primary);
+            flex: 1;
+            line-height: 1.3;
+        }
+
+        .task-reward {
+            font-size: 16px;
+            font-weight: 700;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            white-space: nowrap;
+        }
+
+        .task-desc {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .task-meta {
+            display: flex;
+            gap: 10px;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .task-completions {
+            font-size: 11px;
+            color: var(--accent);
+            background: rgba(59, 130, 246, 0.1);
+            padding: 3px 8px;
+            border-radius: 8px;
+            margin-top: 8px;
+            display: inline-block;
+        }
+
+        .task-delete {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(255, 59, 48, 0.1);
+            border: none;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--error);
+            font-size: 16px;
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            background: var(--nav-bg);
+            border-radius: 16px;
+            padding: 14px;
+            display: flex;
+            justify-content: space-around;
+            box-shadow: 0 -4px 20px var(--shadow);
+            border: 1px solid var(--nav-border);
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .nav-item {
+            text-align: center;
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 12px;
+            flex: 1;
+            transition: all 0.3s ease;
+            opacity: 0.7;
+        }
+
+        .nav-item.active {
+            background: var(--accent);
+            opacity: 1;
+            box-shadow: 0 0 12px rgba(59, 130, 246, 0.2);
+        }
+
+        .nav-item.active .nav-icon,
+        .nav-item.active .nav-label {
+            color: white;
+        }
+
+        .nav-icon {
+            font-size: 20px;
+            margin-bottom: 4px;
+            color: var(--text-secondary);
+        }
+
+        .nav-label {
+            font-size: 11px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .nav-item:hover {
+            opacity: 1;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal.show {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 24px;
+            max-width: 400px;
+            width: 100%;
+            border: 1px solid var(--border);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal.show .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-header {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .modal-header h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-secondary);
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: var(--bg-secondary);
+        }
+
+        .modal-body {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .modal-body p {
+            margin-bottom: 15px;
+        }
+
+        .modal-body ol {
+            padding-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        .modal-body li {
+            margin-bottom: 8px;
+        }
+
+        .modal-footer {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .modal-footer .btn {
+            flex: 1;
+        }
+
+        /* Стили для системы проверки заданий */
+        .completed-task {
+            background: var(--card-bg);
+            border-radius: 14px;
+            padding: 16px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 12px var(--shadow);
+            margin-bottom: 12px;
+        }
+
+        .completed-task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .completed-task-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .completed-task-reward {
+            font-size: 16px;
+            font-weight: 700;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .verification-status {
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        .status-pending {
+            background: rgba(255, 204, 0, 0.1);
+            color: #ffcc00;
+        }
+
+        .status-approved {
+            background: rgba(52, 199, 89, 0.1);
+            color: var(--success);
+        }
+
+        .status-rejected {
+            background: rgba(255, 59, 48, 0.1);
+            color: var(--error);
+        }
+
+        .verification-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .verification-actions .btn {
+            flex: 1;
+        }
+
+        .help-button {
+            margin-top: 10px;
+            width: 100%;
+        }
+
+        /* Стили для чата поддержки */
+        .chat-container {
+            display: flex;
+            flex-direction: column;
+            height: 400px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 10px 15px;
+            border-radius: 18px;
+            margin-bottom: 5px;
+        }
+
+        .message-user {
+            align-self: flex-end;
+            background: var(--accent);
+            color: white;
+        }
+
+        .message-admin {
+            align-self: flex-start;
+            background: var(--border);
+            color: var(--text-primary);
+        }
+
+        .message-time {
+            font-size: 11px;
+            opacity: 0.7;
+            margin-top: 5px;
+            text-align: right;
+        }
+
+        .chat-input {
+            display: flex;
+            padding: 10px;
+            border-top: 1px solid var(--border);
+            background: var(--card-bg);
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 10px 15px;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+
+        .chat-input button {
+            margin-left: 10px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Стили для админ-панели */
+        .admin-section {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+        }
+
+        .admin-section h4 {
+            margin-bottom: 12px;
+            color: var(--text-primary);
+        }
+
+        .admin-task-list {
+            margin-top: 15px;
+        }
+
+        .admin-task-item {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 10px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 12px var(--shadow);
+        }
+
+        .admin-task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .admin-task-user {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .admin-task-time {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .admin-task-title {
+            font-size: 14px;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+        }
+
+        .admin-task-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .admin-task-actions .btn {
+            flex: 1;
+        }
+
+        .admin-form {
+            margin-top: 15px;
+        }
+
+        .admin-input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            margin-bottom: 12px;
+        }
+
+        /* Адаптивность для мобильных устройств */
+        @media (max-width: 480px) {
+            body {
+                padding: 16px;
+                padding-bottom: 100px;
+            }
+            
+            .bottom-nav {
+                left: 16px;
+                right: 16px;
+                bottom: 16px;
+            }
+            
+            .balance-main-card {
+                grid-template-columns: 1fr;
+            }
+            
+            .balance-card, .support-card, .exchange-card {
+                min-height: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo-container">
+                <div class="logo-text">LinkGold</div>
+            </div>
+            <div class="logo-slogan">LinkGold: Ценность каждой связи</div>
+            
+            <div class="theme-switcher" onclick="toggleTheme()">
+                <span id="theme-icon">🌙</span>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div id="tasks-tab" class="tab-content active">
+                <div class="video-container" id="main-video-container">
+                    <video id="main-video" autoplay muted loop playsinline>
+                        <source src="https://assets.mixkit.co/videos/preview/mixkit-businessman-using-mobile-phone-close-up-43255-large.mp4" type="video/mp4">
+                        Ваш браузер не поддерживает видео.
+                    </video>
+                </div>
+
+                <div class="info-section">
+                    <div class="balance-main-card">
+                        <div class="card balance-card">
+                            <div class="balance-label">Ваш баланс</div>
+                            <div class="balance-amount">0 ₽</div>
+                        </div>
+                        
+                        <div class="card support-card" onclick="openSupportChat()">
+                            <div class="support-icon">📒</div>
+                            <div class="support-text">Поддержка</div>
+                        </div>
+                    </div>
+                    
+                    <div class="card exchange-card" onclick="openExchangeInfo()">
+                        <div class="exchange-icon">💼</div>
+                        <div class="exchange-text">Как работает наша биржа и вывод средств</div>
+                    </div>
+                </div>
+
+                <div class="card post-card">
+                    <h3>📢 Размещение своего поста</h3>
+                    <p>Разместите ваше рекламное объявление в нашем канале и получите максимальный охват целевой аудитории</p>
+                    <button class="btn btn-primary btn-full" onclick="openAdminChat('main')">Разместить пост</button>
+                </div>
+
+                <div class="tasks-section">
+                    <div class="section-title">
+                        <span>🔥</span>
+                        Популярные задания
+                    </div>
+
+                    <div class="tasks-grid" id="tasks-container">
+                        <!-- Задания будут загружаться динамически -->
+                    </div>
+                </div>
+            </div>
+
+            <div id="profile-tab" class="tab-content">
+                <div class="profile-card">
+                    <div class="avatar-container">
+                        <div class="avatar-glow"></div>
+                        <div class="avatar" id="user-avatar">👤</div>
+                        <div class="online-dot"></div>
+                    </div>
+                    
+                    <div class="profile-info">
+                        <h2 id="user-name">Загрузка...</h2>
+                        <p class="username" id="user-username">@username</p>
+                        <div class="stats-badge">⭐ Начинающий специалист</div>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-value" id="completed-tasks">0</div>
+                            <div class="stat-label">Выполнено</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="success-rate">0%</div>
+                            <div class="stat-label">Успех</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card balance-card">
+                    <div class="balance-label">Ваш баланс</div>
+                    <div class="balance-amount" id="user-balance">0 ₽</div>
+                    <button class="btn btn-primary btn-full" onclick="withdrawMoney()">💸 Вывести деньги</button>
+                    <p class="min-amount">Минимальная сумма для вывода: 100 ₽</p>
+                </div>
+
+                <div class="profile-section">
+                    <div class="profile-section-title">📊 Действия</div>
+                    
+                    <div class="action-button" onclick="showCompletedTasks()">
+                        <div class="action-button-content">
+                            <div class="action-button-icon">✅</div>
+                            <div class="action-button-text">Выполненные задания</div>
+                        </div>
+                        <div class="action-button-arrow">›</div>
+                    </div>
+                    
+                    <div class="action-button" onclick="openSupportChat()">
+                        <div class="action-button-content">
+                            <div class="action-button-icon">🛟</div>
+                            <div class="action-button-text">Поддержка</div>
+                        </div>
+                        <div class="action-button-arrow">›</div>
+                    </div>
+                </div>
+
+                <!-- Админ-панель (только для админа) -->
+                <div id="admin-panel" style="display: none;">
+                    <div class="divider"></div>
+
+                    <div class="profile-section">
+                        <div class="profile-section-title">⚙️ Главный админ</div>
+                        
+                        <div class="action-button" onclick="openAdminPage('user-problems')">
+                            <div class="action-button-content">
+                                <div class="action-button-icon">❓</div>
+                                <div class="action-button-text">Проблемы пользователей</div>
+                            </div>
+                            <div class="action-button-arrow">›</div>
+                        </div>
+                        
+                        <div class="action-button" onclick="openAdminPage('task-verification')">
+                            <div class="action-button-content">
+                                <div class="action-button-icon">✅</div>
+                                <div class="action-button-text">Проверка заданий</div>
+                            </div>
+                            <div class="action-button-arrow">›</div>
+                        </div>
+
+                        <div class="action-button" onclick="openAdminPage('video-upload')">
+                            <div class="action-button-content">
+                                <div class="action-button-icon">🎬</div>
+                                <div class="action-button-text">Загрузить видео</div>
+                            </div>
+                            <div class="action-button-arrow">›</div>
+                        </div>
+
+                        <div class="action-button" onclick="openAdminPage('add-admin')">
+                            <div class="action-button-content">
+                                <div class="action-button-icon">👑</div>
+                                <div class="action-button-text">Добавить админа</div>
+                            </div>
+                            <div class="action-button-arrow">›</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="profile-section">
+                    <div class="profile-section-title">🚀 Системы</div>
+                    
+                    <div class="action-button" onclick="showNotification('Переход к реферальной системе')">
+                        <div class="action-button-content">
+                            <div class="action-button-icon">👥</div>
+                            <div class="action-button-text">Реферальная система</div>
+                        </div>
+                        <div class="action-button-arrow">›</div>
+                    </div>
+                    
+                    <div class="action-button" onclick="showNotification('Переход к специальным предложениям')">
+                        <div class="action-button-content">
+                            <div class="action-button-icon">🎁</div>
+                            <div class="action-button-text">Специальные предложения</div>
+                        </div>
+                        <div class="action-button-arrow">›</div>
+                    </div>
+                    
+                    <div class="action-button" onclick="showNotification('Поделиться приложением')">
+                        <div class="action-button-content">
+                            <div class="action-button-icon">📤</div>
+                            <div class="action-button-text">Поделиться</div>
+                        </div>
+                        <div class="action-button-arrow">›</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Вкладка выполненных заданий -->
+            <div id="completed-tasks-tab" class="tab-content">
+                <div class="profile-card">
+                    <div class="avatar-container">
+                        <div class="avatar-glow"></div>
+                        <div class="avatar">✅</div>
+                    </div>
+                    
+                    <div class="profile-info">
+                        <h2>Выполненные задания</h2>
+                        <p class="username">История ваших выполненных заданий</p>
+                    </div>
+                </div>
+
+                <div class="tasks-section">
+                    <div class="section-title">
+                        <span>📋</span>
+                        Ваши выполненные задания
+                    </div>
+
+                    <div id="completed-tasks-container">
+                        <!-- Выполненные задания будут загружаться динамически -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Админские вкладки -->
+            <div id="user-problems-tab" class="tab-content">
+                <div class="profile-card">
+                    <div class="avatar-container">
+                        <div class="avatar-glow"></div>
+                        <div class="avatar">❓</div>
+                    </div>
+                    
+                    <div class="profile-info">
+                        <h2>Проблемы пользователей</h2>
+                        <p class="username">Список обращений в поддержку</p>
+                    </div>
+                </div>
+
+                <div class="admin-section">
+                    <h4>Активные обращения</h4>
+                    <div id="user-problems-container">
+                        <!-- Проблемы пользователей будут загружаться динамически -->
+                    </div>
+                </div>
+            </div>
+
+            <div id="task-verification-tab" class="tab-content">
+                <div class="profile-card">
+                    <div class="avatar-container">
+                        <div class="avatar-glow"></div>
+                        <div class="avatar">✅</div>
+                    </div>
+                    
+                    <div class="profile-info">
+                        <h2>Проверка заданий</h2>
+                        <p class="username">Задания на проверке</p>
+                    </div>
+                </div>
+
+                <div class="admin-section">
+                    <h4>Задания на проверке</h4>
+                    <div id="task-verification-container">
+                        <!-- Задания на проверке будут загружаться динамически -->
+                    </div>
+                </div>
+            </div>
+
+            <div id="video-upload-tab" class="tab-content">
+                <div class="profile-card">
+                    <div class="avatar-container">
+                        <div class="avatar-glow"></div>
+                        <div class="avatar">🎬</div>
+                    </div>
+                    
+                    <div class="profile-info">
+                        <h2>Загрузка видео</h2>
+                        <p class="username">Загрузите видео для главной страницы</p>
+                    </div>
+                </div>
+
+                <div class="admin-section">
+                    <h4>Загрузить новое видео</h4>
+                    <div class="admin-form">
+                        <input type="file" id="video-upload-input" accept="video/*" class="admin-input">
+                        <button class="btn btn-primary btn-full" onclick="uploadVideo()">Загрузить видео</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="add-admin-tab" class="tab-content">
+                <div class="profile-card">
+                    <div class="avatar-container">
+                        <div class="avatar-glow"></div>
+                        <div class="avatar">👑</div>
+                    </div>
+                    
+                    <div class="profile-info">
+                        <h2>Добавить админа</h2>
+                        <p class="username">Добавление нового администратора</p>
+                    </div>
+                </div>
+
+                <div class="admin-section">
+                    <h4>Добавить нового админа</h4>
+                    <div class="admin-form">
+                        <input type="text" id="new-admin-username" placeholder="Введите юзернейм (@username)" class="admin-input">
+                        <button class="btn btn-primary btn-full" onclick="addNewAdmin()">Добавить админа</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <nav class="bottom-nav">
+            <div class="nav-item active" data-tab="tasks-tab" onclick="showTab('tasks-tab')">
+                <div class="nav-icon">📋</div>
+                <div class="nav-label">Задания</div>
+            </div>
+            <div class="nav-item" data-tab="profile-tab" onclick="showTab('profile-tab')">
+                <div class="nav-icon">👤</div>
+                <div class="nav-label">Профиль</div>
+            </div>
+            <div class="nav-item" data-tab="completed-tasks-tab" onclick="showTab('completed-tasks-tab')" id="completed-tasks-nav" style="display: none;">
+                <div class="nav-icon">✅</div>
+                <div class="nav-label">Выполненные</div>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Модальные окна -->
+    <div id="task-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="task-modal-title">Задание</h3>
+                <span class="modal-close" onclick="closeModal('task-modal')">×</span>
+            </div>
+            <div class="modal-body" id="task-modal-body">
+                <!-- Контент будет заполняться динамически -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('task-modal')">Отмена</button>
+                <button class="btn btn-primary" onclick="startTask()">Начать работу</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="verification-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Подтверждение выполнения</h3>
+                <span class="modal-close" onclick="closeModal('verification-modal')">×</span>
+            </div>
+            <div class="modal-body">
+                <p>Вы выполнили задание "<span id="verification-task-name"></span>"?</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('verification-modal')">Нет</button>
+                <button class="btn btn-primary" onclick="confirmTaskCompletion()">Да</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="photo-upload-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Отправка фото</h3>
+                <span class="modal-close" onclick="closeModal('photo-upload-modal')">×</span>
+            </div>
+            <div class="modal-body">
+                <p>Отправьте фото выполнения задания для проверки администратором.</p>
+                <div style="border: 2px dashed var(--border); padding: 20px; text-align: center; border-radius: 12px; margin: 15px 0;">
+                    <div style="font-size: 40px; margin-bottom: 10px;">📷</div>
+                    <p>Перетащите фото сюда или</p>
+                    <button class="btn btn-secondary" onclick="document.getElementById('photo-input').click()">Выбрать файл</button>
+                    <input type="file" id="photo-input" accept="image/*" style="display: none;">
+                </div>
+                <div id="photo-preview" style="display: none; text-align: center; margin-top: 15px;">
+                    <img id="preview-img" style="max-width: 100%; border-radius: 8px;">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('photo-upload-modal')">Отмена</button>
+                <button class="btn btn-primary" onclick="submitPhoto()" id="submit-photo-btn" disabled>Отправить на проверку</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="support-chat-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Чат с поддержкой</h3>
+                <span class="modal-close" onclick="closeModal('support-chat-modal')">×</span>
+            </div>
+            <div class="modal-body">
+                <div class="chat-container">
+                    <div class="chat-messages" id="support-chat-messages">
+                        <div class="message message-admin">
+                            <div>Здравствуйте! Чем мы можем вам помочь?</div>
+                            <div class="message-time">10:30</div>
+                        </div>
+                    </div>
+                    <div class="chat-input">
+                        <input type="text" placeholder="Введите сообщение..." id="support-message-input">
+                        <button onclick="sendSupportMessage()">➤</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="admin-chat-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="admin-chat-title">Чат с поддержкой</h3>
+                <span class="modal-close" onclick="closeModal('admin-chat-modal')">×</span>
+            </div>
+            <div class="modal-body">
+                <div class="chat-container">
+                    <div class="chat-messages" id="admin-chat-messages">
+                        <!-- Сообщения будут загружаться динамически -->
+                    </div>
+                    <div class="chat-input">
+                        <input type="text" placeholder="Введите сообщение..." id="admin-message-input">
+                        <button onclick="sendAdminMessage()">➤</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const ADMIN_ID = '8036875641';
+        const API_URL = window.location.origin;
+
+        let tasks = [];
+        let completedTasks = [];
+        let pendingVerifications = [];
+        let userProblems = [];
+        let admins = [ADMIN_ID];
+        let userData = {
+            balance: 0,
+            completedTasks: 0,
+            completedTasksIds: [],
+            pendingVerification: []
+        };
+
+        let currentTask = null;
+        let isAdmin = false;
+        let isMainAdmin = false;
+        let currentChatUser = null;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            initTelegramWebApp();
+            loadUserProfile();
+            initTheme();
+            checkAdminRights();
+            loadTasks();
+            loadCompletedTasks();
+            setupEventListeners();
+            
+            // Загрузка примеров данных для демонстрации
+            loadSampleData();
+        });
+
+        function initTelegramWebApp() {
+            try {
+                if (typeof Telegram !== 'undefined') {
+                    Telegram.WebApp.ready();
+                    Telegram.WebApp.expand();
+                    Telegram.WebApp.enableClosingConfirmation();
+                }
+            } catch (error) {
+                console.log('Telegram WebApp не доступен');
+            }
+        }
+
+        function loadUserProfile() {
+            try {
+                if (typeof Telegram !== 'undefined') {
+                    const user = Telegram.WebApp.initDataUnsafe.user;
+                    if (user) {
+                        document.getElementById('user-name').textContent = 
+                            user.first_name + (user.last_name ? ' ' + user.last_name : '');
+                        
+                        document.getElementById('user-username').textContent = 
+                            user.username ? '@' + user.username : 'Без username';
+                        
+                        const firstName = user.first_name || '';
+                        const lastName = user.last_name || '';
+                        const avatarText = (firstName.charAt(0) + (lastName ? lastName.charAt(0) : '')).toUpperCase();
+                        document.getElementById('user-avatar').textContent = avatarText;
+
+                        // Проверяем, является ли пользователь админом
+                        if (admins.includes(user.id.toString())) {
+                            isAdmin = true;
+                            document.getElementById('admin-panel').style.display = 'block';
+                            
+                            // Проверяем, является ли главным админом
+                            if (user.id.toString() === ADMIN_ID) {
+                                isMainAdmin = true;
+                            }
+                        }
+                    }
+                }
+            } catch (error) {
+                console.log('Не удалось загрузить данные пользователя');
+            }
+            
+            updateUserData();
+        }
+
+        function checkAdminRights() {
+            try {
+                if (typeof Telegram !== 'undefined') {
+                    const user = Telegram.WebApp.initDataUnsafe.user;
+                    if (user && admins.includes(user.id.toString())) {
+                        isAdmin = true;
+                        document.getElementById('admin-panel').style.display = 'block';
+                        
+                        if (user.id.toString() === ADMIN_ID) {
+                            isMainAdmin = true;
+                        }
+                        return true;
+                    }
+                }
+                return false;
+            } catch (error) {
+                return false;
+            }
+        }
+
+        function loadTasks() {
+            // В реальном приложении здесь будет загрузка с сервера
+            tasks = [
+                {
+                    id: 1,
+                    title: "Подписка на Telegram канал",
+                    description: "Подпишитесь на наш Telegram канал и оставайтесь в курсе новостей",
+                    reward: 50,
+                    time: "2-3 минуты",
+                    difficulty: "Очень легкая",
+                    completions: 1245,
+                    category: "social",
+                    url: "https://t.me/linkgold_channel",
+                    createdBy: ADMIN_ID
+                },
+                {
+                    id: 2,
+                    title: "Регистрация в приложении",
+                    description: "Зарегистрируйтесь в нашем приложении по ссылке ниже",
+                    reward: 100,
+                    time: "5-7 минут",
+                    difficulty: "Легкая",
+                    completions: 856,
+                    category: "registration",
+                    url: "https://app.linkgold.ru/signup",
+                    createdBy: ADMIN_ID
+                },
+                {
+                    id: 3,
+                    title: "Установите мобильное приложение",
+                    description: "Скачайте и установите наше мобильное приложение",
+                    reward: 150,
+                    time: "3-5 минут",
+                    difficulty: "Легкая",
+                    completions: 642,
+                    category: "app",
+                    url: "https://play.google.com/store/apps/details?id=com.linkgold.app",
+                    createdBy: ADMIN_ID
+                }
+            ];
+            renderTasks();
+        }
+
+        function loadCompletedTasks() {
+            // В реальном приложении здесь будет загрузка с сервера
+            renderCompletedTasks();
+        }
+
+        function loadSampleData() {
+            // Пример данных для демонстрации
+            if (isAdmin) {
+                pendingVerifications = [
+                    {
+                        id: 1,
+                        taskId: 1,
+                        userId: 123456789,
+                        username: "@ivanov",
+                        taskTitle: "Подписка на Telegram канал",
+                        reward: 50,
+                        submittedAt: new Date().toISOString(),
+                        status: "pending",
+                        photoUrl: null
+                    },
+                    {
+                        id: 2,
+                        taskId: 2,
+                        userId: 987654321,
+                        username: "@petrov",
+                        taskTitle: "Регистрация в приложении",
+                        reward: 100,
+                        submittedAt: new Date(Date.now() - 3600000).toISOString(),
+                        status: "pending",
+                        photoUrl: null
+                    }
+                ];
+
+                userProblems = [
+                    {
+                        id: 1,
+                        userId: 123456789,
+                        username: "@ivanov",
+                        taskId: 1,
+                        taskTitle: "Подписка на Telegram канал",
+                        messages: [
+                            {
+                                sender: "user",
+                                text: "Здравствуйте! Я выполнил задание, но оно было отклонено. Почему?",
+                                time: new Date(Date.now() - 1800000).toISOString()
+                            }
+                        ],
+                        status: "open"
+                    }
+                ];
+
+                renderAdminTasks();
+            }
+        }
+
+        function renderTasks() {
+            const tasksContainer = document.getElementById('tasks-container');
+            if (!tasksContainer) return;
+            
+            tasksContainer.innerHTML = '';
+            
+            if (tasks.length === 0) {
+                tasksContainer.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon">📭</div>
+                        <div class="empty-text">Нет доступных заданий</div>
+                    </div>
+                `;
+                return;
+            }
+            
+            tasks.forEach((task) => {
+                if (!userData.completedTasksIds.includes(task.id)) {
+                    const canDelete = isAdmin && task.createdBy === (Telegram.WebApp.initDataUnsafe.user?.id?.toString() || '');
+                    
+                    const taskHTML = `
+                        <div class="task-card" onclick="openTaskModal(${task.id})" data-task-id="${task.id}">
+                            ${canDelete ? `<button class="task-delete" onclick="event.stopPropagation(); deleteTask(${task.id})">×</button>` : ''}
+                            <div class="task-header">
+                                <div class="task-title">${task.title}</div>
+                                <div class="task-reward">+${task.reward} ₽</div>
+                            </div>
+                            <div class="task-desc">${task.description}</div>
+                            <div class="task-meta">
+                                <span>⏱️ ${task.time}</span>
+                                <span>🎯 ${task.difficulty}</span>
+                            </div>
+                            <div class="task-completions">Выполнили: ${task.completions} человек</div>
+                        </div>
+                    `;
+                    tasksContainer.innerHTML += taskHTML;
+                }
+            });
+        }
+
+        function deleteTask(taskId) {
+            if (!isAdmin) return;
+            
+            if (confirm('Вы уверены, что хотите удалить это задание?')) {
+                tasks = tasks.filter(task => task.id !== taskId);
+                renderTasks();
+                showNotification('Задание удалено');
+            }
+        }
+
+        function renderCompletedTasks() {
+            const container = document.getElementById('completed-tasks-container');
+            if (!container) return;
+            
+            container.innerHTML = '';
+            
+            if (completedTasks.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon">📭</div>
+                        <div class="empty-text">У вас нет выполненных заданий</div>
+                    </div>
+                `;
+                return;
+            }
+            
+            completedTasks.forEach((task) => {
+                let statusClass = '';
+                let statusText = '';
+                
+                if (task.status === 'approved') {
+                    statusClass = 'status-approved';
+                    statusText = 'Одобрено';
+                } else if (task.status === 'rejected') {
+                    statusClass = 'status-rejected';
+                    statusText = 'Отклонено';
+                } else {
+                    statusClass = 'status-pending';
+                    statusText = 'На проверке';
+                }
+                
+                const taskHTML = `
+                    <div class="completed-task">
+                        <div class="completed-task-header">
+                            <div class="completed-task-title">${task.title}</div>
+                            <div class="completed-task-reward">+${task.reward} ₽</div>
+                        </div>
+                        <div class="task-desc">${task.description}</div>
+                        <div class="verification-status ${statusClass}">${statusText}</div>
+                        
+                        ${task.status === 'rejected' ? `
+                            <button class="btn btn-secondary help-button" onclick="openHelp(${task.id})">Помощь</button>
+                        ` : ''}
+                        
+                        ${task.status === 'pending' ? `
+                            <div class="verification-actions">
+                                <button class="btn btn-success" onclick="approveTask(${task.id})">Подтвердить</button>
+                                <button class="btn btn-danger" onclick="rejectTask(${task.id})">Отклонить</button>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+                container.innerHTML += taskHTML;
+            });
+        }
+
+        function renderAdminTasks() {
+            if (!isAdmin) return;
+            
+            // Рендеринг заданий на проверке
+            const verificationContainer = document.getElementById('task-verification-container');
+            if (verificationContainer) {
+                verificationContainer.innerHTML = '';
+                
+                if (pendingVerifications.length === 0) {
+                    verificationContainer.innerHTML = `
+                        <div class="empty-state">
+                            <div class="empty-icon">📭</div>
+                            <div class="empty-text">Нет заданий на проверке</div>
+                        </div>
+                    `;
+                } else {
+                    pendingVerifications.forEach((item) => {
+                        const verificationHTML = `
+                            <div class="admin-task-item">
+                                <div class="admin-task-header">
+                                    <div class="admin-task-user">${item.username}</div>
+                                    <div class="admin-task-time">${new Date(item.submittedAt).toLocaleString()}</div>
+                                </div>
+                                <div class="admin-task-title">Задание: ${item.taskTitle}</div>
+                                <div class="admin-task-title">Награда: ${item.reward} ₽</div>
+                                <div class="admin-task-actions">
+                                    <button class="btn btn-success" onclick="adminApproveTask(${item.id})">Одобрить</button>
+                                    <button class="btn btn-danger" onclick="adminRejectTask(${item.id})">Отклонить</button>
+                                </div>
+                            </div>
+                        `;
+                        verificationContainer.innerHTML += verificationHTML;
+                    });
+                }
+            }
+            
+            // Рендеринг проблем пользователей
+            const problemsContainer = document.getElementById('user-problems-container');
+            if (problemsContainer) {
+                problemsContainer.innerHTML = '';
+                
+                if (userProblems.length === 0) {
+                    problemsContainer.innerHTML = `
+                        <div class="empty-state">
+                            <div class="empty-icon">📭</div>
+                            <div class="empty-text">Нет активных обращений</div>
+                        </div>
+                    `;
+                } else {
+                    userProblems.forEach((problem) => {
+                        const problemHTML = `
+                            <div class="admin-task-item">
+                                <div class="admin-task-header">
+                                    <div class="admin-task-user">${problem.username}</div>
+                                    <div class="admin-task-time">${new Date(problem.messages[problem.messages.length - 1].time).toLocaleString()}</div>
+                                </div>
+                                <div class="admin-task-title">Задание: ${problem.taskTitle}</div>
+                                <div class="admin-task-actions">
+                                    <button class="btn btn-primary" onclick="openAdminChat(${problem.userId}, '${problem.username}')">Открыть чат</button>
+                                </div>
+                            </div>
+                        `;
+                        problemsContainer.innerHTML += problemHTML;
+                    });
+                }
+            }
+        }
+
+        function openTaskModal(taskId) {
+            const task = tasks.find(t => t.id === taskId);
+            if (!task) return;
+            
+            currentTask = task;
+            
+            document.getElementById('task-modal-title').textContent = task.title;
+            
+            const modalBody = document.getElementById('task-modal-body');
+            modalBody.innerHTML = `
+                <div class="task-reward-large" style="text-align: center; margin-bottom: 20px;">
+                    <div style="font-size: 14px; color: var(--text-secondary);">Награда за выполнение:</div>
+                    <div style="font-size: 32px; font-weight: 800; background: var(--gold-gradient); -webkit-background-clip: text; background-clip: text; color: transparent;">+${task.reward} ₽</div>
+                </div>
+                
+                <div style="margin-bottom: 20px;">
+                    <h4 style="margin-bottom: 10px; color: var(--text-primary);">Описание задания</h4>
+                    <p>${task.description}</p>
+                </div>
+                
+                <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                    <span style="background: rgba(59, 130, 246, 0.1); color: var(--accent); padding: 5px 10px; border-radius: 8px; font-size: 12px;">⏱️ ${task.time}</span>
+                    <span style="background: rgba(59, 130, 246, 0.1); color: var(--accent); padding: 5px 10px; border-radius: 8px; font-size: 12px;">🎯 ${task.difficulty}</span>
+                </div>
+                
+                <div style="font-size: 13px; color: var(--text-secondary); text-align: center;">
+                    Выполнили: ${task.completions} человек
+                </div>
+            `;
+            
+            document.getElementById('task-modal').classList.add('show');
+        }
+
+        function startTask() {
+            if (!currentTask) return;
+            
+            // Открываем задание в новой вкладке
+            window.open(currentTask.url, '_blank');
+            
+            // Показываем модальное окно подтверждения выполнения
+            closeModal('task-modal');
+            document.getElementById('verification-task-name').textContent = currentTask.title;
+            document.getElementById('verification-modal').classList.add('show');
+        }
+
+        function confirmTaskCompletion() {
+            closeModal('verification-modal');
+            document.getElementById('photo-upload-modal').classList.add('show');
+        }
+
+        function submitPhoto() {
+            // Здесь будет код для отправки фото на сервер
+            // В демо-версии просто добавляем задание в выполненные
+            
+            const completedTask = {
+                id: currentTask.id,
+                title: currentTask.title,
+                description: currentTask.description,
+                reward: currentTask.reward,
+                status: 'pending',
+                completedAt: new Date().toISOString()
+            };
+            
+            completedTasks.push(completedTask);
+            userData.completedTasksIds.push(currentTask.id);
+            userData.completedTasks++;
+            
+            // Показываем вкладку с выполненными заданиями
+            document.getElementById('completed-tasks-nav').style.display = 'block';
+            
+            // Обновляем данные
+            updateUserData();
+            renderCompletedTasks();
+            
+            // Если админ, добавляем в список на проверку
+            if (isAdmin) {
+                pendingVerifications.push({
+                    id: Date.now(),
+                    taskId: currentTask.id,
+                    userId: 123456789, // В реальном приложении будет ID пользователя
+                    username: document.getElementById('user-username').textContent,
+                    taskTitle: currentTask.title,
+                    reward: currentTask.reward,
+                    submittedAt: new Date().toISOString(),
+                    status: "pending",
+                    photoUrl: null
+                });
+                
+                renderAdminTasks();
+            }
+            
+            closeModal('photo-upload-modal');
+            showNotification('Задание отправлено на проверку!');
+        }
+
+        function approveTask(taskId) {
+            // Одобрение задания пользователем (для демо)
+            const taskIndex = completedTasks.findIndex(t => t.id === taskId);
+            if (taskIndex !== -1) {
+                completedTasks[taskIndex].status = 'approved';
+                userData.balance += completedTasks[taskIndex].reward;
+                updateUserData();
+                renderCompletedTasks();
+                showNotification(`Задание одобрено! На баланс начислено ${completedTasks[taskIndex].reward} ₽`);
+            }
+        }
+
+        function rejectTask(taskId) {
+            // Отклонение задания пользователем (для демо)
+            const taskIndex = completedTasks.findIndex(t => t.id === taskId);
+            if (taskIndex !== -1) {
+                completedTasks[taskIndex].status = 'rejected';
+                renderCompletedTasks();
+                showNotification('Задание отклонено. Вы можете обратиться в поддержку.', true);
+            }
+        }
+
+        function adminApproveTask(verificationId) {
+            // Одобрение задания администратором
+            const verificationIndex = pendingVerifications.findIndex(v => v.id === verificationId);
+            if (verificationIndex !== -1) {
+                const verification = pendingVerifications[verificationIndex];
+                
+                // В реальном приложении здесь будет запрос к серверу
+                showNotification(`Задание от ${verification.username} одобрено!`);
+                
+                // Удаляем из списка проверки
+                pendingVerifications.splice(verificationIndex, 1);
+                renderAdminTasks();
+            }
+        }
+
+        function adminRejectTask(verificationId) {
+            // Отклонение задания администратором
+            const verificationIndex = pendingVerifications.findIndex(v => v.id === verificationId);
+            if (verificationIndex !== -1) {
+                const verification = pendingVerifications[verificationIndex];
+                
+                // В реальном приложении здесь будет запрос к серверу
+                showNotification(`Задание от ${verification.username} отклонено!`);
+                
+                // Добавляем в проблемы пользователей
+                userProblems.push({
+                    id: Date.now(),
+                    userId: verification.userId,
+                    username: verification.username,
+                    taskId: verification.taskId,
+                    taskTitle: verification.taskTitle,
+                    messages: [
+                        {
+                            sender: "admin",
+                            text: `Ваше задание "${verification.taskTitle}" было отклонено. Если у вас есть вопросы, обращайтесь в поддержку.`,
+                            time: new Date().toISOString()
+                        }
+                    ],
+                    status: "open"
+                });
+                
+                // Удаляем из списка проверки
+                pendingVerifications.splice(verificationIndex, 1);
+                renderAdminTasks();
+            }
+        }
+
+        function openSupportChat() {
+            document.getElementById('support-chat-modal').classList.add('show');
+        }
+
+        function sendSupportMessage() {
+            const input = document.getElementById('support-message-input');
+            const message = input.value.trim();
+            
+            if (message) {
+                const messagesContainer = document.getElementById('support-chat-messages');
+                
+                // Добавляем сообщение пользователя
+                const messageElement = document.createElement('div');
+                messageElement.className = 'message message-user';
+                messageElement.innerHTML = `
+                    <div>${message}</div>
+                    <div class="message-time">${new Date().toLocaleTimeString()}</div>
+                `;
+                
+                messagesContainer.appendChild(messageElement);
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                
+                // Очищаем поле ввода
+                input.value = '';
+                
+                // В реальном приложении здесь будет отправка на сервер
+                // Имитируем ответ поддержки
+                setTimeout(() => {
+                    const responseElement = document.createElement('div');
+                    responseElement.className = 'message message-admin';
+                    responseElement.innerHTML = `
+                        <div>Мы получили ваше сообщение. Ожидайте ответа администратора.</div>
+                        <div class="message-time">${new Date().toLocaleTimeString()}</div>
+                    `;
+                    
+                    messagesContainer.appendChild(responseElement);
+                    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                }, 1000);
+            }
+        }
+
+        function openAdminChat(userId, username) {
+            if (userId === 'main') {
+                // Чат с главным админом для размещения поста
+                document.getElementById('admin-chat-title').textContent = 'Чат с главным админом';
+                currentChatUser = { id: ADMIN_ID, username: 'Главный админ' };
+            } else {
+                // Чат с пользователем для администратора
+                currentChatUser = { id: userId, username: username };
+                document.getElementById('admin-chat-title').textContent = `Чат с ${username}`;
+            }
+            
+            // Очищаем сообщения
+            const messagesContainer = document.getElementById('admin-chat-messages');
+            messagesContainer.innerHTML = '';
+            
+            // Добавляем приветственное сообщение
+            const welcomeMessage = document.createElement('div');
+            welcomeMessage.className = 'message message-admin';
+            welcomeMessage.innerHTML = `
+                <div>Здравствуйте! Чем мы можем вам помочь?</div>
+                <div class="message-time">${new Date().toLocaleTimeString()}</div>
+            `;
+            
+            messagesContainer.appendChild(welcomeMessage);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            
+            document.getElementById('admin-chat-modal').classList.add('show');
+        }
+
+        function sendAdminMessage() {
+            const input = document.getElementById('admin-message-input');
+            const message = input.value.trim();
+            
+            if (message && currentChatUser) {
+                const messagesContainer = document.getElementById('admin-chat-messages');
+                
+                // Добавляем сообщение
+                const messageElement = document.createElement('div');
+                messageElement.className = 'message message-user';
+                messageElement.innerHTML = `
+                    <div>${message}</div>
+                    <div class="message-time">${new Date().toLocaleTimeString()}</div>
+                `;
+                
+                messagesContainer.appendChild(messageElement);
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                
+                // Очищаем поле ввода
+                input.value = '';
+                
+                // Имитируем ответ
+                setTimeout(() => {
+                    const responseElement = document.createElement('div');
+                    responseElement.className = 'message message-admin';
+                    responseElement.innerHTML = `
+                        <div>Мы получили ваше сообщение. Спасибо за обращение!</div>
+                        <div class="message-time">${new Date().toLocaleTimeString()}</div>
+                    `;
+                    
+                    messagesContainer.appendChild(responseElement);
+                    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                }, 1000);
+            }
+        }
+
+        function uploadVideo() {
+            const input = document.getElementById('video-upload-input');
+            if (input.files.length > 0) {
+                const file = input.files[0];
+                // В реальном приложении здесь будет загрузка на сервер
+                showNotification('Видео успешно загружено!');
+            } else {
+                showNotification('Пожалуйста, выберите видео файл', true);
+            }
+        }
+
+        function addNewAdmin() {
+            const usernameInput = document.getElementById('new-admin-username');
+            const username = usernameInput.value.trim();
+            
+            if (username) {
+                // В реальном приложении здесь будет добавление в базу данных
+                showNotification(`Пользователь ${username} добавлен в админы`);
+                usernameInput.value = '';
+            } else {
+                showNotification('Пожалуйста, введите юзернейм', true);
+            }
+        }
+
+        function showCompletedTasks() {
+            showTab('completed-tasks-tab');
+        }
+
+        function openAdminPage(page) {
+            if (page === 'user-problems') {
+                showTab('user-problems-tab');
+            } else if (page === 'task-verification') {
+                showTab('task-verification-tab');
+            } else if (page === 'video-upload' && isMainAdmin) {
+                showTab('video-upload-tab');
+            } else if (page === 'add-admin' && isMainAdmin) {
+                showTab('add-admin-tab');
+            }
+        }
+
+        function initTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-theme');
+                document.getElementById('theme-icon').textContent = '☀️';
+            } else {
+                document.getElementById('theme-icon').textContent = '🌙';
+            }
+        }
+
+        function toggleTheme() {
+            const body = document.body;
+            const themeIcon = document.getElementById('theme-icon');
+            
+            if (body.classList.contains('dark-theme')) {
+                body.classList.remove('dark-theme');
+                themeIcon.textContent = '🌙';
+                localStorage.setItem('theme', 'light');
+            } else {
+                body.classList.add('dark-theme');
+                themeIcon.textContent = '☀️';
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            
+            document.getElementById(tabId).classList.add('active');
+            const navItem = document.querySelector(`.nav-item[data-tab="${tabId}"]`);
+            if (navItem) {
+                navItem.classList.add('active');
+            }
+        }
+
+        function withdrawMoney() {
+            if (userData.balance < 100) {
+                showNotification('Минимальная сумма для вывода: 100 ₽', true);
+                return;
+            }
+            
+            showNotification(`Запрос на вывод ${userData.balance} ₽ отправлен! Ожидайте обработки.`);
+            userData.balance = 0;
+            updateUserData();
+        }
+
+        function updateUserData() {
+            document.getElementById('user-balance').textContent = userData.balance + ' ₽';
+            document.getElementById('completed-tasks').textContent = userData.completedTasks;
+            
+            const successRate = userData.completedTasks > 0 ? 
+                Math.round((userData.completedTasks / (userData.completedTasks + 5)) * 100) : 0;
+            document.getElementById('success-rate').textContent = successRate + '%';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('show');
+        }
+
+        function showNotification(message, isError = false) {
+            try {
+                if (typeof Telegram !== 'undefined') {
+                    Telegram.WebApp.showAlert(message);
+                } else {
+                    alert(message);
+                }
+            } catch (error) {
+                alert(message);
+            }
+        }
+
+        function setupEventListeners() {
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('modal')) {
+                    const modals = document.querySelectorAll('.modal');
+                    modals.forEach(modal => {
+                        if (e.target === modal) {
+                            modal.classList.remove('show');
+                        }
+                    });
+                }
+            });
+            
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    const modals = document.querySelectorAll('.modal');
+                    modals.forEach(modal => {
+                        modal.classList.remove('show');
+                    });
+                }
+            });
+            
+            // Обработка выбора фото
+            document.getElementById('photo-input').addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        document.getElementById('photo-preview').style.display = 'block';
+                        document.getElementById('preview-img').src = e.target.result;
+                        document.getElementById('submit-photo-btn').disabled = false;
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+        }
+
+        // Инициализация при загрузке
+        createLoadingIndicator();
+    </script>
+</body>
+</html>
